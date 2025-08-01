@@ -1,90 +1,59 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hindi-English Translator | Language Converter Pro</title>
-    <meta name="description" content="Free instant Hindi to English translation tool. Convert text, phrases, and sentences accurately.">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Normal Website</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="logo">TranslatePro</div>
-        </nav>
-    </header>
+  <header>
+    <h1>My Normal Website</h1>
+    <nav>
+      <ul>
+        <li><a href="#" data-page="home" class="active">Home</a></li>
+        <li><a href="#" data-page="about">About</a></li>
+        <li><a href="#" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
 
-    <main class="container">
-        <div class="converter-box">
-            <h3>Hindi to English Translator</h3>
-            <div class="input-section">
-                <textarea id="inputText" placeholder="Type Hindi ... (e.g. नमस्ते)"></textarea>
-            </div>
-            
-            <button onclick="translateText()" class="convert-btn">Translate to English</button>
-            
-            <div class="output-section">
-                <textarea id="outputText" placeholder="English translation..." readonly></textarea>
-            </div>
-        </div>
-    </main>
+  <main>
+    <section id="home" class="page active">
+      <h2>Welcome</h2>
+      <p>This is the home page of the sample website.</p>
+    </section>
 
-    <!-- Simple Translation Logic -->
-    <script>
-    function translateText() {
-        // Simple demonstration translation
-        const hindiWords = {
-            'नमस्ते': 'Hello',
-            'धन्यवाद': 'Thank you',
-            'कैसे हो': 'How are you',
-            'मेरा नाम': 'My name is',
-            'भारत': 'India'
-        };
+    <section id="about" class="page">
+      <h2>About Us</h2>
+      <p>We are just an example website created for demonstration purposes.</p>
+    </section>
 
-        const input = document.getElementById('inputText').value;
-        const output = document.getElementById('outputText');
-        
-        // Simple word-by-word translation
-        const translated = input.split(' ').map(word => 
-            hindiWords[word] || word
-        ).join(' ');
+    <section id="contact" class="page">
+      <h2>Contact Us</h2>
+      <form id="contactForm">
+        <label>
+          Name:
+          <input type="text" name="name" required>
+        </label>
+        <label>
+          Email:
+          <input type="email" name="email" required>
+        </label>
+        <label>
+          Message:
+          <textarea name="message" required></textarea>
+        </label>
+        <button type="submit">Send</button>
+      </form>
+      <p id="contactMsg" class="hidden"></p>
+    </section>
+  </main>
 
-        output.value = translated;
-    }
-    async function translateText() {
-        const input = document.getElementById('inputText').value;
-        const output = document.getElementById('outputText');
-        
-        try {
-            const response = await fetch(https://api.mymemory.translated.net/get?q=${encodeURIComponent(input)}&langpair=hi|en);
-            const data = await response.json();
-            output.value = data.responseData.translatedText;
-        } catch (error) {
-            output.value = "Translation error. Please try again.";
-        }
-    }
-    </script>
-    <!-- <footer>
-        <div class="footer-container">
-            <div class="footer-left">
-                <p>&copy; 2025 Language Converter Tool | All rights reserved.</p>
-                <p>Owner: BP Sanchore</p>
-            </div>
-        </div>
-    </footer>
-     -->
-     <footer>
-        <div class="footer-container">
-            <div class="footer-left">
-                <p>&copy; 2025 Language Converter Tool | All rights reserved.</p>
-                <p>Owner: BP Sanchore</p>
-            </div>
-            <div class="footer-contact">
-                <p>Contact us at: <a href="mailto:bpsanchori5@gmail.com">bpsanchori5@gmail.com</a></p>
-            </div>
-        </div>
-    </footer>
-    
+  <footer>
+    <p>&copy; 2025 Normal Website</p>
+  </footer>
 
+  <script src="script.js"></script>
 </body>
 </html>
