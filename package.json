@@ -1,0 +1,123 @@
+{
+  "name": "languagepro",
+  "version": "1.0.0",
+  "description": "Advanced translation platform with comprehensive API documentation, component library, and developer tools",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx live-server .",
+    "build": "echo 'No build process required - static HTML/CSS/JS'",
+    "test": "echo 'Tests can be added using Jest or similar'",
+    "lint": "npx eslint app.js",
+    "format": "npx prettier --write *.html *.css *.js *.md",
+    "serve": "python3 -m http.server 8000 || python -m SimpleHTTPServer 8000"
+  },
+  "keywords": [
+    "translation",
+    "language",
+    "api",
+    "documentation",
+    "javascript",
+    "components",
+    "multilingual",
+    "website",
+    "modern",
+    "responsive"
+  ],
+  "author": {
+    "name": "BP Sanchore",
+    "email": "bpsanchori5@gmail.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bpsanchore/languagepro.git"
+  },
+  "homepage": "https://bpsanchore.github.io/languagepro",
+  "bugs": {
+    "url": "https://github.com/bpsanchore/languagepro/issues",
+    "email": "bpsanchori5@gmail.com"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "devDependencies": {
+    "eslint": "^8.0.0",
+    "live-server": "^1.2.2",
+    "prettier": "^2.8.0",
+    "serve": "^14.0.0"
+  },
+  "dependencies": {
+    "prismjs": "^1.29.0"
+  },
+  "files": [
+    "index.html",
+    "style.css",
+    "app.js",
+    "README.md"
+  ],
+  "config": {
+    "api_url": "https://api.languagepro.com/v1",
+    "supported_languages": [
+      "en",
+      "hi",
+      "es",
+      "fr",
+      "de"
+    ]
+  },
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/bpsanchore"
+  },
+  "contributer": [
+    {
+      "name": "BP Sanchore",
+      "email": "bpsanchori5@gmail.com",
+      "role": "Lead Developer"
+    }
+  ],
+  "features": {
+    "translation": {
+      "realtime": true,
+      "debounced": true,
+      "character_limit": 5000,
+      "supported_languages": 5
+    },
+    "ui": {
+      "responsive": true,
+      "accessibility": "WCAG AA",
+      "animations": true,
+      "dark_mode": false
+    },
+    "api": {
+      "rest": true,
+      "authentication": "Bearer token",
+      "rate_limiting": "1000/hour",
+      "documentation": "comprehensive"
+    },
+    "components": {
+      "translation_widget": true,
+      "language_selector": true,
+      "api_client": true
+    }
+  },
+  "performance": {
+    "bundle_size": "< 50KB",
+    "dependencies": "minimal",
+    "loading": "fast",
+    "caching": "browser"
+  },
+  "seo": {
+    "meta_tags": true,
+    "structured_data": false,
+    "sitemap": false,
+    "robots_txt": false
+  }
+}
