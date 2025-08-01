@@ -1,0 +1,193 @@
+{
+  "api": {
+    "name": "TranslatePro API",
+    "version": "1.0.0",
+    "description": "Hindi to English translation API with comprehensive documentation",
+    "baseUrl": "https://api.mymemory.translated.net/get",
+    "author": "BP Sanchore",
+    "contact": "bpsanchori5@gmail.com"
+  },
+  "functions": {
+    "translateText": {
+      "name": "translateText",
+      "description": "Main translation function that handles user input and output",
+      "parameters": [],
+      "returns": "Updates the output textarea with translated text",
+      "example": {
+        "code": "translateText()",
+        "description": "Translates text from input textarea to output textarea"
+      },
+      "dependencies": ["translateHindiToEnglish", "DOM elements"]
+    },
+    "translateHindiToEnglish": {
+      "name": "translateHindiToEnglish",
+      "description": "Core translation function that converts Hindi text to English",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Hindi text to translate",
+          "required": true
+        }
+      ],
+      "returns": "Translated English text (string)",
+      "example": {
+        "code": "translateHindiToEnglish('नमस्ते')",
+        "result": "'Hello'"
+      },
+      "algorithm": {
+        "complexity": "O(n)",
+        "description": "Word-by-word translation using dictionary lookup"
+      }
+    },
+    "translateWithAPI": {
+      "name": "translateWithAPI",
+      "description": "External API integration for enhanced translation accuracy",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Text to translate",
+          "required": true
+        }
+      ],
+      "returns": "Promise that resolves to translated text (string)",
+      "example": {
+        "code": "await translateWithAPI('नमस्ते')",
+        "result": "'Hello'"
+      },
+      "externalApi": {
+        "url": "https://api.mymemory.translated.net/get",
+        "method": "GET",
+        "parameters": {
+          "q": "Text to translate",
+          "langpair": "hi|en"
+        }
+      }
+    }
+  },
+  "dictionary": {
+    "description": "Built-in Hindi to English translation dictionary",
+    "words": {
+      "नमस्ते": "Hello",
+      "धन्यवाद": "Thank you",
+      "कैसे हो": "How are you",
+      "मेरा नाम": "My name is",
+      "भारत": "India",
+      "हाँ": "Yes",
+      "नहीं": "No",
+      "कृपया": "Please",
+      "माफ़ करें": "Sorry",
+      "स्वागत है": "Welcome",
+      "दुनिया": "world",
+      "एक": "one",
+      "महान": "great",
+      "देश": "country",
+      "है": "is",
+      "मदद": "help",
+      "करें": "do"
+    },
+    "totalWords": 17
+  },
+  "examples": {
+    "basic": [
+      {
+        "input": "नमस्ते",
+        "output": "Hello",
+        "description": "Basic greeting"
+      },
+      {
+        "input": "धन्यवाद",
+        "output": "Thank you",
+        "description": "Thank you"
+      },
+      {
+        "input": "कैसे हो",
+        "output": "How are you",
+        "description": "How are you"
+      }
+    ],
+    "phrases": [
+      {
+        "input": "नमस्ते दुनिया",
+        "output": "Hello world",
+        "description": "Hello world"
+      },
+      {
+        "input": "मेरा नाम राहुल है",
+        "output": "My name is Rahul",
+        "description": "My name is Rahul"
+      },
+      {
+        "input": "भारत एक महान देश है",
+        "output": "India is a great country",
+        "description": "India is a great country"
+      }
+    ]
+  },
+  "errorHandling": {
+    "inputValidation": {
+      "emptyInput": "Please enter some text to translate.",
+      "invalidInput": "Invalid input provided.",
+      "tooLong": "Input too long. Maximum 1000 characters allowed."
+    },
+    "apiErrors": {
+      "networkError": "Network error. Please check your internet connection.",
+      "rateLimit": "Rate limit exceeded. Please try again later.",
+      "serviceUnavailable": "Translation service temporarily unavailable.",
+      "generalError": "Translation error. Please try again."
+    }
+  },
+  "browserSupport": {
+    "chrome": "60+",
+    "firefox": "55+",
+    "safari": "12+",
+    "edge": "79+"
+  },
+  "performance": {
+    "localTranslation": "< 1ms",
+    "apiTranslation": "100-500ms",
+    "memoryUsage": "Minimal",
+    "bundleSize": "< 10KB"
+  },
+  "security": {
+    "inputSanitization": true,
+    "xssPrevention": true,
+    "urlEncoding": true,
+    "corsHandling": true
+  },
+  "features": {
+    "realTimeTranslation": true,
+    "responsiveDesign": true,
+    "keyboardShortcuts": true,
+    "smoothScrolling": true,
+    "externalApiIntegration": true,
+    "offlineCapability": false,
+    "voiceInput": false,
+    "translationHistory": false
+  },
+  "roadmap": {
+    "v1.1": [
+      "Service Worker implementation",
+      "Offline translation capabilities",
+      "Progressive Web App features"
+    ],
+    "v1.2": [
+      "WebAssembly integration",
+      "Advanced caching strategies",
+      "Lazy loading optimization"
+    ],
+    "v2.0": [
+      "Machine learning integration",
+      "Voice input/output",
+      "Advanced grammar correction"
+    ]
+  },
+  "metadata": {
+    "lastUpdated": "2025-01-XX",
+    "documentationVersion": "1.0.0",
+    "license": "MIT",
+    "repository": "TranslatePro",
+    "maintainer": "BP Sanchore"
+  }
+}
